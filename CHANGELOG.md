@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.4.2 — 2026-12-12
+After the first review in the Obsidian community directory (no errors; these were its warnings). Nothing changes for the user.
+- Timers use `window.setTimeout` / `window.clearTimeout`, which also work in pop-out windows.
+- The editor lock refers to the plugin directly (no copy of `this` in a variable); an unused error variable removed.
+
 ## 1.4.1 — 2026-11-04
 Prepared for the Obsidian community directory.
 - Table cells are split at `|` without a regular-expression lookbehind, which iOS before 16.4 does not support (same result: an escaped `\|` stays inside the cell).

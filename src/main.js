@@ -103,8 +103,8 @@ module.exports = class TemplateGuardPlugin extends Plugin {
     if (dir && !file.path.startsWith(`${dir}/`)) return;
     const m = file.name.match(/^([A-Za-z]+)_\.md$/);
     if (!m) return;
-    clearTimeout(this.templateTimer);
-    this.templateTimer = setTimeout(() => this.compareTemplate(m[1]), 3000);
+    window.clearTimeout(this.templateTimer);
+    this.templateTimer = window.setTimeout(() => this.compareTemplate(m[1]), 3000);
   }
 
   /**
@@ -199,20 +199,19 @@ module.exports = class TemplateGuardPlugin extends Plugin {
 
   // ------------------------------------------------------------ editor lock
   lockExtension() {
-    const plugin = this;
     return EditorState.changeFilter.of((tr) => {
-      if (!plugin.settings.lock) return true;
+      if (!this.settings.lock) return true;
       if (!(tr.isUserEvent('input') || tr.isUserEvent('delete') || tr.isUserEvent('move'))) return true; // only typing, deleting, pasting, dragging
       const info = tr.startState.field(editorInfoField, false);
       const file = info && info.file;
-      if (!file || plugin.unlocked.has(file.path)) return true;
-      const g = plugin.guardFor(file); if (!g) return true;
-      let ranges = plugin.rangeCache.get(tr.startState.doc);
+      if (!file || this.unlocked.has(file.path)) return true;
+      const g = this.guardFor(file); if (!g) return true;
+      let ranges = this.rangeCache.get(tr.startState.doc);
       if (!ranges) {
         const text = tr.startState.doc.toString();
         ranges = S.protectedRanges(text, g.skeleton, g.code);
-        if (plugin.settings.allFields) ranges = ranges.concat(S.fieldRanges(text)).sort((a, b) => a.from - b.from);
-        plugin.rangeCache.set(tr.startState.doc, ranges);
+        if (this.settings.allFields) ranges = ranges.concat(S.fieldRanges(text)).sort((a, b) => a.from - b.from);
+        this.rangeCache.set(tr.startState.doc, ranges);
       }
       let ok = true;
       const doc = tr.startState.doc;
@@ -226,7 +225,7 @@ module.exports = class TemplateGuardPlugin extends Plugin {
       });
       // a change touching table pipes or the separator: allowed when every table keeps its structure
       if (ok && tables.size) ok = S.tablesKept(doc.toString(), tr.newDoc.toString(), g.skeleton, g.code, tables);
-      if (!ok) plugin.blocked();
+      if (!ok) this.blocked();
       return ok;
     });
   }
@@ -244,7 +243,7 @@ module.exports = class TemplateGuardPlugin extends Plugin {
       const st = this.app.setting; st.open(); st.openTabById('hotkeys');
       const tab = st.activeTab;
       if (tab && tab.searchComponent) { tab.searchComponent.setValue('Template Guard'); if (tab.updateHotkeyVisibility) tab.updateHotkeyVisibility(); }
-    } catch (e) { new Notice('Open Settings → Hotkeys and search for “Template Guard”.'); }
+    } catch { new Notice('Open Settings → Hotkeys and search for “Template Guard”.'); }
   }
 
   toggleLock() {
