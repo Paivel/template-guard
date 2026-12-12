@@ -11,6 +11,10 @@ Keeps the structure of the reaction notes in the journal folder:
 - **New template fields in existing notes.** When a project template (`Templates/Exp_.md`) is saved with new parts — a field, a heading, a table, a button — Template Guard offers to add them to every note of that project that lacks them (including `Finished/`), and protects them from then on. *Add missing template parts to all notes of this project* adds everything missing at once (with a list first).
 - **Parts removed from the template.** When a part is deleted from the project template, Template Guard stops protecting and restoring it. It does not delete it from existing notes: old notes keep it as ordinary text, new notes are created without it.
 
+![A reaction note: the note code, headings and field labels from the template are protected (highlighted); typing into a field label shows the Template Guard notice](docs/protected.png)
+
+![Template Guard settings: protect template parts while editing, protect all Dataview fields, hotkey, check notes when opened, journal and templates folders](docs/settings.png)
+
 ## Setup
 Nothing to do. Every project template in the templates folder (`Templates/Exp_.md`, `Templates/PAS_.md`, … — the code followed by `_`) is guarded from the start: Template Guard reads the template, ignores the Templater code in it (`Exp_<% id %>` is read as the note's code) and protects its headings, field labels, tables and buttons in every note of the project. A project created later with *add project* is guarded as soon as its template appears. Notes belong to a project by the code their name starts with (`Exp_12 Suzuki` → project `Exp`) and must be in the journal folder (any subfolder). A project can be switched off in the settings (*Stop guarding*).
 
